@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutri Fit - Registro</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        header {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+        }
+
+        .right {
+            flex: 1;
+            background: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .left {
+            flex: 1;
+            background: #63a6c4;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav button {
+            margin-right: 30px;
+            padding: 10px 20px;
+            border: none;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .active {
+            background: #3d8b37;
+            color: white;
+        }
+
+        .inactive {
+            background: #7ad07a;
+            color: black;
+        }
+
+        .form h2 {
+            font-size: 40px;
+        }
+
+        .form label {
+            font-size: 25px;
+            font-weight: bold;
+            margin-top: 20px;
+            display: block;
+        }
+
+        .form input {
+            width: 100%;
+            border: none;
+            border-bottom: 2px solid black;
+            font-size: 20px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .form button {
+            margin-top: 30px;
+            background: #3d8b37;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 170px;
+            font-size: 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .quote {
+            color: white;
+            font-size: 40px;
+            text-align: center;
+        }
+
+        .left img {
+            max-width: 60%;
+            border-radius: 100px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>NUTRI FIT</header>
+
+    <div class="right">
+        <div class="nav">
+            <a href="{% url 'login' %}">
+                <button class="inactive" type="button">Iniciar sesión</button>
+            </a>
+            <button class="active">Inscribirse</button>
+        </div>
+
+        <div class="form">
+            <h2>Registrarse</h2>
+
+            {% if error %}
+                <p style="color:red; font-size:18px;">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST" action="{% url 'register' %}">
+                {% csrf_token %}
+
+                <label>Nombre de usuario</label>
+                <input type="text" name="username" required>
+
+                <label>E-mail</label>
+                <input type="email" name="email" required>
+
+                <label>Contraseña</label>
+                <input type="password" name="password" required>
+
+                <button type="submit">Registrarse</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="left">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop">
+        <p class="quote">
+            Un cuerpo<br>
+            sano es un<br>
+            recinto para el<br>
+            alma
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
